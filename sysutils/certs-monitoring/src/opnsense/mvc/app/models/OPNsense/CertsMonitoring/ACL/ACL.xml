@@ -1,0 +1,8 @@
+<acl>
+    <page-certs-monitoring-certificates>
+        <name>Monitoring: Certificates (read-only)</name>
+        <patterns>
+            <pattern>api/certs_monitoring/certificates/list</pattern>
+        </patterns>
+    </page-certs-monitoring-certificates>
+</acl>

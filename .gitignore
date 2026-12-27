@@ -1,0 +1,15 @@
+# Zugangsdaten
+*.curlrc
+
+# Paketbau (make package)
+work/
+*.pkg
+
+# PDF-Export
+export/
+
+# Privater Signaturschlüssel
+*.key
+
+# Lokale Claude-Einstellungen
+.claude/settings.local.json

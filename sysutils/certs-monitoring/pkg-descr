@@ -1,0 +1,4 @@
+Adds a read-only API endpoint that returns the validity dates of the
+certificates and authorities stored in System: Trust. Private keys and
+certificate contents are never returned. Access is controlled by a
+dedicated privilege.
