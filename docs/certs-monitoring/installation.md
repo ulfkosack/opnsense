@@ -1,34 +1,35 @@
 # Installation: os-certs-monitoring
 
-Stand: 27.12.2026
+**English** · [Deutsch](installation.de.md)
 
-**Inhalt:**
-[Voraussetzungen](#voraussetzungen) ·
-[Paketquelle einrichten](#paketquelle-einrichten) ·
-[Plugin installieren](#plugin-installieren) ·
-[Rechte und API-Key](#rechte-und-api-key) ·
-[Entfernen](#entfernen) ·
-[Entwicklung: Dateien kopieren](#entwicklung-dateien-kopieren)
+Last updated: 2026-12-30
 
-## Voraussetzungen
+**Contents:**
+[Requirements](#requirements) ·
+[Setting up the package repository](#setting-up-the-package-repository) ·
+[Installing the plugin](#installing-the-plugin) ·
+[Privileges and API key](#privileges-and-api-key) ·
+[Removal](#removal) ·
+[Development: copying files](#development-copying-files)
 
-| Edition | Version | Stand |
+## Requirements
+
+| Edition | Version | Status |
 |---|---|---|
-| Community | 26.7.11 | getestet |
-| Business | 26.10.1 (beruht auf Community 26.7.10) | strenger TLS-Modus getestet, die Edition selbst noch nicht |
+| Community | 26.7.11 | tested |
+| Business | 26.10.1 (based on Community 26.7.10) | tested on 26.10.1p1, some [acceptance tests](architecture.md#test-status) still open |
 
-- Die Firewall erreicht `github.com` und `*.githubusercontent.com` per HTTPS (TCP 443).
-- Die Firewall selbst ist aktuell. OPNsense installiert Plugins nur, wenn kein Update des
-  Grundsystems aussteht.
+- The firewall can reach `github.com` and `*.githubusercontent.com` via HTTPS (TCP 443).
+- The firewall itself is up to date. OPNsense only installs plugins if no update of the
+  base system is pending.
 
-## Paketquelle einrichten
+## Setting up the package repository
 
-Einmalig je Firewall. Danach laufen Installation und Updates über die Weboberfläche. Für
-die Einrichtung gibt es keine Maske, nur die Konsole oder SSH.
+Once per firewall. After that, installation and updates are done in the web interface.
+There is no form for this setup, only the console or SSH.
 
-**1. Signaturschlüssel hinterlegen:** Die Firewall nimmt nur Pakete an, deren Katalog mit
-diesem Schlüssel signiert ist. Der Fingerabdruck ist die SHA256-Summe von
-`keys/opnsense.pub`:
+**1. Store the signing key:** The firewall only accepts packages whose catalogue is signed
+with this key. The fingerprint is the SHA256 checksum of `keys/opnsense.pub`:
 
 ```sh
 mkdir -p /usr/local/etc/pkg/fingerprints/EDVNet/trusted
@@ -38,7 +39,7 @@ fingerprint: "955e63ee5493fc6b86dd00ca8a17941a1945aec320302bc12e426379a65838c4"
 EOF
 ```
 
-**2. Quelle eintragen:**
+**2. Add the repository:**
 
 ```sh
 cat > /usr/local/etc/pkg/repos/EDVNet.conf << 'EOF'
@@ -52,89 +53,116 @@ EDVNet: {
 EOF
 ```
 
-Der Dateiname muss dem Namen in der ersten Zeile entsprechen. Durch die niedrigere
-Priorität haben Pakete von OPNsense Vorrang.
+The file name must match the name in the first line. Because of the lower priority,
+packages from OPNsense take precedence.
 
-**3. Quelle prüfen:**
+**3. Check the repository:**
 
 ```sh
 pkg update -f -r EDVNet
 ```
 
-`No trusted public keys found` bedeutet, dass der Fingerabdruck nicht passt.
+`No trusted public keys found` means that the fingerprint does not match.
 
-Beide Dateien sind nicht Teil der Konfigurationssicherung. Nach einer Neuinstallation der
-Firewall müssen sie neu angelegt werden.
+Neither file is part of the configuration backup. After reinstalling the firewall, they
+have to be created again.
 
-## Plugin installieren
+## Installing the plugin
 
-1. *System → Firmware → Plugins* öffnen und die Anzeige der Community-Plugins einschalten.
-   Plugins aus fremden Quellen stuft OPNsense immer so ein.
-2. Bei `os-certs-monitoring` auf **+** klicken.
+1. Open *System → Firmware → Plugins* and enable the display of community plugins.
+   OPNsense always classifies plugins from third-party repositories this way.
+2. Click **+** next to `os-certs-monitoring`.
 
-Neue Versionen erscheinen unter *System → Firmware → Updates* zusammen mit den übrigen
-Updates.
+New versions appear under *System → Firmware → Updates* together with the other updates.
 
-Zu beachten:
+Please note:
 
-- **Gestörte Paketquelle blockiert auch OPNsense-Updates.** Ist GitHub nicht erreichbar
-  oder die Signatur ungültig, meldet OPNsense `Error updating repositories!` und bricht
-  Paketupdates ab. Dann in `EDVNet.conf` vorübergehend `enabled: no` setzen. Das
-  installierte Plugin läuft weiter.
-- **„Neu installieren“ funktioniert nicht**, weil OPNsense dafür nur in der eigenen Quelle
-  sucht. Stattdessen auf der Konsole:
+- **A broken package repository also blocks OPNsense updates.** If GitHub is unreachable
+  or the signature is invalid, OPNsense reports `Error updating repositories!` and aborts
+  package updates. In that case, temporarily set `enabled: no` in `EDVNet.conf`. The
+  installed plugin keeps working.
+- **“Reinstall” does not work**, because OPNsense only searches its own repository for
+  this. Use the console instead:
 
 ```sh
 pkg install -f os-certs-monitoring
 ```
 
-## Rechte und API-Key
+## Privileges and API key
 
-In der Weboberfläche unter *System → Access*:
+In the web interface under *System → Access*:
 
-1. Gruppe `certs-monitoring` anlegen und nur das Recht
-   **„Monitoring: Certificates (read-only)“** zuweisen.
-2. In der Gruppe die erlaubten Quellnetze auf die IP des Monitoring-Servers begrenzen (im
-   Quellcode `source_networks`, vorhanden ab 25.7).
-3. Benutzer `certs-monitoring` anlegen und nur dieser Gruppe zuordnen. Das Recht **nicht**
-   zusätzlich direkt am Benutzer vergeben, denn dort gilt die Netzbegrenzung nicht.
-4. Für den Benutzer einen API-Key erzeugen. Key und Secret nicht ins Git legen.
+1. Create the group `certs-monitoring` and assign only the privilege
+   **“Monitoring: Certificates (read-only)”**.
+2. In the group, enter the IP of the monitoring server under **Source Networks**, for a
+   single server with `/32` (IPv4) or `/128` (IPv6). The field is available from 25.7 on.
 
-Weiter mit den [Abnahmetests](abnahmetests.md).
+   ![Group certs-monitoring with privilege and source networks](bilder/gruppe-certs-monitoring.png)
 
-## Entfernen
+   **The networks in the image are only examples:** `192.0.2.0/24` and `2001:db8::/32` are
+   reserved for documentation (RFC 5737 and RFC 3849) and must be replaced with your own
+   addresses. Otherwise the monitoring server is rejected with `403`.
 
-In der Weboberfläche unter *System → Firmware → Plugins* das Plugin löschen. Benutzer,
-API-Key und Gruppe ebenfalls löschen, wenn sie nicht mehr gebraucht werden.
+   If both the server and the firewall have IPv6, requests usually use it. In that case,
+   enter both addresses of the server. The first command under
+   [Request](acceptance-tests.md#request) shows which address it uses.
+3. Create the user `certs-monitoring` and assign it only to this group under **Group
+   membership**. Leave **Privileges** empty: the network restriction of the group does not
+   apply to privileges assigned directly to the user. Leave the login shell at “Default”,
+   so that the user has no shell access.
 
-Paketquelle entfernen:
+   ![User certs-monitoring with group, without privileges of its own](bilder/benutzer-certs-monitoring.png)
+
+   The user does not need a password for the requests, it only authenticates with the API
+   key. Instead of setting one yourself, you can tick **Scrambled Password**: OPNsense then
+   sets a random password that nobody knows.
+4. Create the API key: in the user list, in the row of `certs-monitoring`, click the
+   **second button from the left** (ticket symbol, “Create and download API key for this
+   user”) and confirm the prompt.
+
+   ![Buttons in the user row, the second from the left creates the API key](bilder/api-key-button.png)
+
+   The browser downloads a file `<hostname>_certs-monitoring_apikey.txt` containing `key=`
+   and `secret=`. **The secret is only shown this one time.** Store both values safely, for
+   example in a password manager, then delete the file and do not add it to Git. If the
+   secret is lost, delete the key on the *ApiKeys* tab and create a new one.
+
+Continue with the [acceptance tests](acceptance-tests.md).
+
+## Removal
+
+Delete the plugin in the web interface under *System → Firmware → Plugins*. Also delete the
+user, API key and group if they are no longer needed.
+
+Remove the package repository:
 
 ```sh
 rm /usr/local/etc/pkg/repos/EDVNet.conf
 rm -r /usr/local/etc/pkg/fingerprints/EDVNet
 ```
 
-## Entwicklung: Dateien kopieren
+## Development: copying files
 
-Nur für Änderungen am Code auf einer Test-Firewall, nicht zusätzlich zum Paket. Vorher
-einen Snapshot anlegen. Auf dem Arbeitsplatz im Hauptverzeichnis dieses Repos,
-`<opnsense-host>` anpassen (setzt SSH-Zugang als `root` voraus):
+Only for code changes on a test firewall, not in addition to the package. Create a snapshot
+first. Run this on your workstation in the root directory of this repository, replacing
+`<opnsense-host>` (requires SSH access as `root`):
 
 ```bash
 tar -C sysutils/certs-monitoring/src --owner=0 --group=0 --mode='u=rwX,go=rX' -cf - opnsense | ssh root@<opnsense-host> 'tar -C /usr/local -xpf -'
 ```
 
-`--mode` ist wichtig: Das Archiv enthält auch bestehende Ordner wie
-`/usr/local/opnsense`. Ohne diese Angabe bekämen sie die Rechte vom Arbeitsplatz.
+`--mode` is important: the archive also contains existing directories such as
+`/usr/local/opnsense`. Without this option, they would get the permissions from the
+workstation.
 
-Danach auf der OPNsense die Syntax prüfen und den Rechte-Cache löschen:
+Then check the syntax on the OPNsense and delete the privilege cache:
 
 ```sh
 php -l /usr/local/opnsense/mvc/app/controllers/OPNsense/CertsMonitoring/Api/CertificatesController.php
 rm -f /var/lib/php/tmp/opnsense_acl_cache.json
 ```
 
-Kopierte Dateien wieder entfernen:
+Remove the copied files again:
 
 ```sh
 rm -r /usr/local/opnsense/mvc/app/controllers/OPNsense/CertsMonitoring

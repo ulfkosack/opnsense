@@ -42,7 +42,7 @@ use OPNsense\Trust\Cert;
  */
 class CertificatesController extends ApiControllerBase
 {
-    private const API_VERSION = 1;
+    private const API_VERSION = 2;
 
     /**
      * list validity of all certificates and authorities
@@ -82,7 +82,8 @@ class CertificatesController extends ApiControllerBase
         if ($is_csr) {
             $status = 'csr';
         } else {
-            $status = $valid_to === null ? 'invalid' : 'ok';
+            /* readable does not mean valid, expired certificates are included */
+            $status = $valid_to === null ? 'invalid' : 'readable';
         }
 
         return [

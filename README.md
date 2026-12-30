@@ -1,70 +1,73 @@
 # OPNsense
 
-Stand: 27.12.2026
+**English** · [Deutsch](README.de.md)
 
-**Inhalt:**
-[Zweck](#zweck) ·
+Last updated: 2026-12-30
+
+**Contents:**
+[Purpose](#purpose) ·
 [Plugins](#plugins) ·
-[Projektstruktur](#projektstruktur) ·
-[Weiteres Plugin anlegen](#weiteres-plugin-anlegen) ·
-[Lizenz](#lizenz)
+[Project structure](#project-structure) ·
+[Adding another plugin](#adding-another-plugin) ·
+[License](#license)
 
-## Zweck
+## Purpose
 
-Eigenentwicklungen für OPNsense-Firewalls.
+Custom developments for OPNsense firewalls.
 
 ## Plugins
 
-| Plugin | Zweck | Stand |
+| Plugin | Purpose | Status |
 |---|---|---|
-| [`os-certs-monitoring`](sysutils/certs-monitoring/) | Nur lesende API mit den Ablaufdaten aller Zertifikate und CAs, für beliebige Monitoring-Systeme | 0.1, getestet mit Community 26.7.11 |
+| [`os-certs-monitoring`](sysutils/certs-monitoring/) | Read-only API with the expiry dates of all certificates and CAs, for any monitoring system | 0.2 (0.1 tested with Community 26.7.11 and Business 26.10.1) |
 
 ### os-certs-monitoring
 
-Das Plugin stellt `GET /api/certs_monitoring/certificates/list` bereit und bringt dafür
-ein eigenes Recht mit. Private Schlüssel und Zertifikatsinhalte werden nie ausgegeben.
-Das Icinga-Check-Plugin, das diese Daten abruft, entsteht in einem eigenen Repo.
+The plugin provides `GET /api/certs_monitoring/certificates/list` and comes with its own
+privilege for it. Private keys and certificate contents are never returned. The Icinga
+check plugin that retrieves this data is being developed in a separate repository.
 
-| Dokument | Inhalt |
+| Document | Contents |
 |---|---|
-| [Architektur](docs/certs-monitoring/architektur.md) | Hintergrund, Aufbau, Regeln für die Umsetzung, offene Punkte |
-| [API-Vertrag](docs/certs-monitoring/api-vertrag.md) | verbindliches Antwortformat für abfragende Programme |
-| [Installation](docs/certs-monitoring/installation.md) | Paketquelle, Installation über die Weboberfläche, Rechte und API-Key |
-| [Abnahmetests](docs/certs-monitoring/abnahmetests.md) | Prüfbefehle und Checkliste |
-| [Paketbau](docs/certs-monitoring/paketbau.md) | Forgejo Actions, Signatur, GitHub-Spiegel, neue Version |
+| [Architecture](docs/certs-monitoring/architecture.md) | background, design, implementation rules, open items |
+| [API contract](docs/certs-monitoring/api-contract.md) | binding response format for clients |
+| [Installation](docs/certs-monitoring/installation.md) | package repository, installation via the web interface, privileges and API key |
+| [Acceptance tests](docs/certs-monitoring/acceptance-tests.md) | test commands and checklist |
+| [Packaging](docs/certs-monitoring/packaging.md) | Forgejo Actions, signing, GitHub mirror, releasing a new version |
 
-## Projektstruktur
+## Project structure
 
-Der Aufbau folgt dem offiziellen Repo
-[`opnsense/plugins`](https://github.com/opnsense/plugins): `<kategorie>/<plugin>/`.
-Ein Plugin-Verzeichnis lässt sich so ohne Umbau in dessen Buildsystem kopieren.
+The layout follows the official repository
+[`opnsense/plugins`](https://github.com/opnsense/plugins): `<category>/<plugin>/`.
+A plugin directory can therefore be copied into its build system without changes.
 
 ```text
-├── README.md
-├── .forgejo/workflows/paket.yml    ← baut und veröffentlicht die Pakete
+├── README.md, README.de.md         ← English, German (same in docs/)
+├── .forgejo/workflows/paket.yml    ← builds and publishes the packages
 ├── docs/
-│   └── certs-monitoring/          ← Doku, ein Ordner pro Plugin
-├── tools/                          ← Bau- und Veröffentlichungsskript
-├── keys/                           ← öffentlicher Signaturschlüssel
+│   └── certs-monitoring/           ← documentation, one directory per plugin
+├── tools/                          ← build and publishing scripts
+├── keys/                           ← public signing key
 └── sysutils/
     └── certs-monitoring/
-        ├── Makefile                ← Name, Version, Betreuer
-        ├── pkg-descr               ← Paketbeschreibung
-        └── src/                    ← entspricht /usr/local/ auf der Firewall
+        ├── Makefile                ← name, version, maintainer
+        ├── pkg-descr               ← package description
+        └── src/                    ← corresponds to /usr/local/ on the firewall
             └── opnsense/mvc/app/
                 ├── controllers/OPNsense/CertsMonitoring/Api/CertificatesController.php
                 └── models/OPNsense/CertsMonitoring/ACL/ACL.xml
 ```
 
-## Weiteres Plugin anlegen
+## Adding another plugin
 
-1. Verzeichnis `<kategorie>/<plugin>/` mit `Makefile`, `pkg-descr` und `src/` anlegen.
-2. Doku unter `docs/<plugin>/` ablegen.
-3. Plugin oben in der Tabelle eintragen.
+1. Create the directory `<category>/<plugin>/` with `Makefile`, `pkg-descr` and `src/`.
+2. Put the documentation in `docs/<plugin>/`, English as `<name>.md` and German as
+   `<name>.de.md`, each with a file name in its own language and a link to the other.
+3. Add the plugin to the table above.
 
-Der Workflow baut alle Plugins des Repos automatisch mit. Einschränkungen des Bauskripts:
-[Paketbau](docs/certs-monitoring/paketbau.md#technik).
+The workflow automatically builds all plugins in the repository. For the limitations of
+the build script, see [Packaging](docs/certs-monitoring/packaging.md#technical-details).
 
-## Lizenz
+## License
 
 [BSD-2-Clause](LICENSE)

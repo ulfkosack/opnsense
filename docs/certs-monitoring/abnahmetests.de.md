@@ -1,6 +1,8 @@
 # Abnahmetests: os-certs-monitoring
 
-Stand: 27.12.2026
+[English](acceptance-tests.md) · **Deutsch**
+
+Stand: 30.12.2026
 
 **Inhalt:**
 [Zugangsdaten](#zugangsdaten) ·
@@ -8,7 +10,7 @@ Stand: 27.12.2026
 [Gegenprobe](#gegenprobe) ·
 [Checkliste](#checkliste)
 
-Nach der [Installation](installation.md), jeweils auf Community und Business Edition, und nach größeren OPNsense-Updates durchführen.
+Nach der [Installation](installation.de.md), jeweils auf Community und Business Edition, und nach größeren OPNsense-Updates durchführen.
 
 ## Zugangsdaten
 
@@ -27,7 +29,16 @@ user = "<key>:<secret>"
 
 ## Abruf
 
-`<opnsense-host>` anpassen:
+Status und verwendete Quelladresse anzeigen (erwartet: `200`), `<opnsense-host>` anpassen:
+
+```bash
+curl -sS -o /dev/null -K opnsense.curlrc -w 'eigene IP: %{local_ip}\nStatus:    %{http_code}\n' https://<opnsense-host>/api/certs_monitoring/certificates/list
+```
+
+Bei `403` fehlt das Recht, die Mitgliedschaft in der Gruppe, oder die angezeigte Adresse
+liegt nicht in den **Source Networks** der Gruppe.
+
+Daten abrufen, `<opnsense-host>` anpassen:
 
 ```bash
 curl -sS -K opnsense.curlrc https://<opnsense-host>/api/certs_monitoring/certificates/list | jq .
@@ -47,7 +58,7 @@ curl -sS -o /dev/null -w '%{http_code}\n' -K opnsense.curlrc https://<opnsense-h
 
 - [ ] Anzahl der Einträge stimmt mit *Trust → Certificates* und *Authorities* überein
 - [ ] Ablaufdaten stimmen mit der Weboberfläche überein
-- [ ] Jeder Eintrag hat genau die acht Felder aus dem [API-Vertrag](api-vertrag.md)
+- [ ] Jeder Eintrag hat genau die acht Felder aus dem [API-Vertrag](api-vertrag.de.md)
 - [ ] Antwort enthält weder `PRIVATE KEY` noch `prv`, `prv_payload`, `crt` oder `csr_payload`
 - [ ] `/api/trust/cert/search` und `/api/trust/ca/search` liefern `403`
 - [ ] Falsches Secret liefert `401`

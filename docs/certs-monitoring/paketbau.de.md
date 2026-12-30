@@ -1,5 +1,7 @@
 # Paketbau und Veröffentlichung: os-certs-monitoring
 
+[English](packaging.md) · **Deutsch**
+
 Stand: 27.12.2026
 
 **Inhalt:**
@@ -45,7 +47,7 @@ sha256sum keys/opnsense.pub
 ```
 
 - Die ausgegebene Summe ist der **Fingerabdruck** für die
-  [Firewalls](installation.md#paketquelle-einrichten).
+  [Firewalls](installation.de.md#paketquelle-einrichten).
 - `keys/opnsense.pub` committen und danach nicht mehr verändern, sonst ändert sich der
   Fingerabdruck.
 - Den privaten Schlüssel im Passwortspeicher sichern und nach dem Anlegen des Geheimnisses

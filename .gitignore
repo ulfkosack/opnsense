@@ -1,5 +1,6 @@
 # Zugangsdaten
 *.curlrc
+*_apikey.txt
 
 # Paketbau (make package)
 work/

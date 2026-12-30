@@ -1,6 +1,8 @@
 # Architektur: os-certs-monitoring
 
-Stand: 27.12.2026
+[English](architecture.md) · **Deutsch**
+
+Stand: 30.12.2026
 
 **Inhalt:**
 [Ziel](#ziel) ·
@@ -70,15 +72,31 @@ Paketquellen (Forgejo-Registry, GitHub-Release) waren lokal nachgebildet.
 | Installation im strengen TLS-Modus der Business Edition | erfüllt |
 | Download eines Releases vom echten GitHub im strengen TLS-Modus | erfüllt |
 | signierter Katalog wird angenommen, fremder Schlüssel und verändertes Paket abgelehnt | erfüllt (OPNsense 26.7 mit pkg 2.8.4) |
-| [Abnahmetests](abnahmetests.md) mit eingeschränktem Benutzer | erfüllt |
+| [Abnahmetests](abnahmetests.de.md) mit eingeschränktem Benutzer | erfüllt |
 | defektes Zertifikat (`invalid`) | nur im lokalen Test mit dem Core-Quellcode, erfüllt |
+
+Am 30.12.2026 mit dem echten Release `certs-monitoring-0.1` von GitHub geprüft:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Release: Signaturen, Fingerabdruck, Prüfsummen und Paketinhalt | erfüllt |
+| Paketquelle eintragen und Installation auf der Business Edition 26.10.1p1, strenger TLS-Modus | erfüllt |
+| Abruf über IPv6 (`200`), falsche Zugangsdaten (`401`), `POST` (`405`) | erfüllt |
+| Trust-Endpunkte gesperrt (`403`), keine Schlüsselfelder in der Ausgabe | erfüllt |
+| Zugriff von einer Adresse außerhalb der Quellnetze (`403`) | erfüllt |
+| abgelaufene CA wird ausgegeben (`valid_to` in der Vergangenheit, `status` `ok`, ab 0.2 `readable`) | erfüllt |
+| Abgleich mit der Weboberfläche, `config.xml` unverändert | offen |
+| offene CSR | nicht geprüft, auf der Firewall nicht vorhanden |
 
 ## Offene Punkte
 
-- [ ] Geheimnisse und Variable in Forgejo einrichten, siehe
-      [Paketbau](paketbau.md#einmalige-einrichtung).
-- [ ] Workflow auf dem Forgejo-Runner ausführen und erstes Release veröffentlichen.
-- [ ] Installation und Abnahmetests auf der Business Edition 26.10.1.
+- [x] Geheimnisse und Variable in Forgejo einrichten, siehe
+      [Paketbau](paketbau.de.md#einmalige-einrichtung).
+- [x] Workflow auf dem Forgejo-Runner ausführen und erstes Release veröffentlichen.
+- [x] Installation auf der Business Edition 26.10.1.
+- [ ] Restliche Abnahmetests auf der Business Edition 26.10.1: Anzahl und Ablaufdaten mit
+      der Weboberfläche vergleichen, `config.xml` auf Änderungen prüfen.
+- [ ] Version 0.2 veröffentlichen und das Update über die Weboberfläche prüfen.
 - [ ] Nach größeren OPNsense-Updates die Abnahmetests wiederholen, da das Plugin interne
       Core-Klassen nutzt.
 

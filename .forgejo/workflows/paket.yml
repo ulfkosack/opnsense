@@ -1,7 +1,7 @@
 # Baut die OPNsense-Plugins als Pakete.
 #   Push/Pull Request:            bauen und prüfen, Ergebnis als Artefakt
 #   Tag <plugin>-<version>:       signieren, in Forgejo und auf GitHub veröffentlichen
-# Einrichtung: docs/certs-monitoring/paketbau.md
+# Einrichtung: docs/certs-monitoring/packaging.md
 name: Paket
 
 on:
