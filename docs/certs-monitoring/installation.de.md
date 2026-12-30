@@ -63,6 +63,17 @@ Priorität haben Pakete von OPNsense Vorrang.
 pkg update -f -r EDVNet
 ```
 
+Beispielausgabe:
+
+```text
+Updating EDVNet repository catalogue...
+Fetching meta.conf: 100%     167 B   0.2 kB/s    00:01
+Fetching data: 100%    1992 B   2.0 kB/s    00:01
+Processing entries: 100%
+EDVNet repository update completed. 1 packages processed.
+EDVNet is up to date.
+```
+
 `No trusted public keys found` bedeutet, dass der Fingerabdruck nicht passt.
 
 Beide Dateien sind nicht Teil der Konfigurationssicherung. Nach einer Neuinstallation der
@@ -74,8 +85,36 @@ Firewall müssen sie neu angelegt werden.
    Plugins aus fremden Quellen stuft OPNsense immer so ein.
 2. Bei `os-certs-monitoring` auf **+** klicken.
 
+Beispielausgabe (gekürzt), `***DONE***` am Ende zeigt den Abschluss an:
+
+```text
+***GOT REQUEST TO INSTALL***
+...
+New packages to be INSTALLED:
+        os-certs-monitoring: 0.2 [EDVNet]
+...
+[1/1] Installing os-certs-monitoring-0.2...
+[1/1] Extracting os-certs-monitoring-0.2: ... done
+Reloading plugin configuration
+...
+***DONE***
+```
+
 Neue Versionen erscheinen unter *System → Firmware → Updates* zusammen mit den übrigen
-Updates.
+Updates. Beispielausgabe eines Updates (gekürzt):
+
+```text
+***GOT REQUEST TO UPDATE***
+...
+Installed packages to be UPGRADED:
+        os-certs-monitoring: 0.1 -> 0.2 [EDVNet]
+...
+[1/1] Upgrading os-certs-monitoring from 0.1 to 0.2...
+[1/1] Extracting os-certs-monitoring-0.2: ... done
+Reloading plugin configuration
+...
+***DONE***
+```
 
 Zu beachten:
 
@@ -106,7 +145,7 @@ In der Weboberfläche unter *System → Access*:
    ersetzt werden. Sonst wird der Monitoring-Server mit `403` abgewiesen.
 
    Haben Server und Firewall IPv6, läuft der Abruf meist darüber. Dann beide Adressen des
-   Servers eintragen. Mit welcher Adresse er zugreift, zeigt der erste Befehl unter
+   Servers eintragen. Mit welcher Adresse er zugreift, zeigt die Statusabfrage unter
    [Abruf](abnahmetests.de.md#abruf).
 3. Benutzer `certs-monitoring` anlegen und unter **Group membership** nur dieser Gruppe
    zuordnen. **Privileges** bleibt leer: Für Rechte direkt am Benutzer gilt die

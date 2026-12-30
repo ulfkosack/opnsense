@@ -62,6 +62,17 @@ packages from OPNsense take precedence.
 pkg update -f -r EDVNet
 ```
 
+Example output:
+
+```text
+Updating EDVNet repository catalogue...
+Fetching meta.conf: 100%     167 B   0.2 kB/s    00:01
+Fetching data: 100%    1992 B   2.0 kB/s    00:01
+Processing entries: 100%
+EDVNet repository update completed. 1 packages processed.
+EDVNet is up to date.
+```
+
 `No trusted public keys found` means that the fingerprint does not match.
 
 Neither file is part of the configuration backup. After reinstalling the firewall, they
@@ -73,7 +84,36 @@ have to be created again.
    OPNsense always classifies plugins from third-party repositories this way.
 2. Click **+** next to `os-certs-monitoring`.
 
+Example output (shortened), `***DONE***` at the end indicates completion:
+
+```text
+***GOT REQUEST TO INSTALL***
+...
+New packages to be INSTALLED:
+        os-certs-monitoring: 0.2 [EDVNet]
+...
+[1/1] Installing os-certs-monitoring-0.2...
+[1/1] Extracting os-certs-monitoring-0.2: ... done
+Reloading plugin configuration
+...
+***DONE***
+```
+
 New versions appear under *System → Firmware → Updates* together with the other updates.
+Example output of an update (shortened):
+
+```text
+***GOT REQUEST TO UPDATE***
+...
+Installed packages to be UPGRADED:
+        os-certs-monitoring: 0.1 -> 0.2 [EDVNet]
+...
+[1/1] Upgrading os-certs-monitoring from 0.1 to 0.2...
+[1/1] Extracting os-certs-monitoring-0.2: ... done
+Reloading plugin configuration
+...
+***DONE***
+```
 
 Please note:
 
@@ -104,7 +144,7 @@ In the web interface under *System → Access*:
    addresses. Otherwise the monitoring server is rejected with `403`.
 
    If both the server and the firewall have IPv6, requests usually use it. In that case,
-   enter both addresses of the server. The first command under
+   enter both addresses of the server. The status query under
    [Request](acceptance-tests.md#request) shows which address it uses.
 3. Create the user `certs-monitoring` and assign it only to this group under **Group
    membership**. Leave **Privileges** empty: the network restriction of the group does not
