@@ -17,7 +17,7 @@ Stand: 30.12.2026
 | Edition | Version | Stand |
 |---|---|---|
 | Community | 26.7.11 | getestet |
-| Business | 26.10.1 (beruht auf Community 26.7.10) | auf 26.10.1p1 getestet, einzelne [Abnahmetests](architektur.de.md#prüfstand) noch offen |
+| Business | 26.10.1 (beruht auf Community 26.7.10) | auf 26.10.1p1 getestet, siehe [Prüfstand](architektur.de.md#prüfstand) |
 
 - Die Firewall erreicht `github.com` und `*.githubusercontent.com` per HTTPS (TCP 443).
 - Die Firewall selbst ist aktuell. OPNsense installiert Plugins nur, wenn kein Update des

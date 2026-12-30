@@ -19,7 +19,7 @@ Custom developments for OPNsense firewalls.
 
 | Plugin | Purpose | Status |
 |---|---|---|
-| [`os-certs-monitoring`](sysutils/certs-monitoring/) | Read-only API with the expiry dates of all certificates and CAs, for any monitoring system | 0.2 (0.1 tested with Community 26.7.11 and Business 26.10.1) |
+| [`os-certs-monitoring`](sysutils/certs-monitoring/) | Read-only API with the expiry dates of all certificates and CAs, for any monitoring system | 0.2, tested with Business 26.10.1 (Community 26.7.11: tested with 0.1) |
 
 ### os-certs-monitoring
 

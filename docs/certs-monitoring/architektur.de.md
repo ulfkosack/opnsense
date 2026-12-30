@@ -75,7 +75,7 @@ Paketquellen (Forgejo-Registry, GitHub-Release) waren lokal nachgebildet.
 | [Abnahmetests](abnahmetests.de.md) mit eingeschränktem Benutzer | erfüllt |
 | defektes Zertifikat (`invalid`) | nur im lokalen Test mit dem Core-Quellcode, erfüllt |
 
-Am 30.12.2026 mit dem echten Release `certs-monitoring-0.1` von GitHub geprüft:
+Am 30.12.2026 mit den echten Releases von GitHub geprüft (0.1, wenn nicht anders angegeben):
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -85,7 +85,10 @@ Am 30.12.2026 mit dem echten Release `certs-monitoring-0.1` von GitHub geprüft:
 | Trust-Endpunkte gesperrt (`403`), keine Schlüsselfelder in der Ausgabe | erfüllt |
 | Zugriff von einer Adresse außerhalb der Quellnetze (`403`) | erfüllt |
 | abgelaufene CA wird ausgegeben (`valid_to` in der Vergangenheit, `status` `ok`, ab 0.2 `readable`) | erfüllt |
-| Abgleich mit der Weboberfläche, `config.xml` unverändert | offen |
+| Update von 0.1 auf 0.2 über die Weboberfläche, strenger TLS-Modus | erfüllt |
+| Antwort von 0.2: `api_version` 2, `status` `readable` | erfüllt |
+| Anzahl, Ablaufdaten und `in_use` stimmen mit der Weboberfläche überein | erfüllt |
+| `config.xml` nach den Abrufen unverändert | erfüllt |
 | offene CSR | nicht geprüft, auf der Firewall nicht vorhanden |
 
 ## Offene Punkte
@@ -94,9 +97,8 @@ Am 30.12.2026 mit dem echten Release `certs-monitoring-0.1` von GitHub geprüft:
       [Paketbau](paketbau.de.md#einmalige-einrichtung).
 - [x] Workflow auf dem Forgejo-Runner ausführen und erstes Release veröffentlichen.
 - [x] Installation auf der Business Edition 26.10.1.
-- [ ] Restliche Abnahmetests auf der Business Edition 26.10.1: Anzahl und Ablaufdaten mit
-      der Weboberfläche vergleichen, `config.xml` auf Änderungen prüfen.
-- [ ] Version 0.2 veröffentlichen und das Update über die Weboberfläche prüfen.
+- [x] Abnahmetests auf der Business Edition 26.10.1 (außer offener CSR).
+- [x] Version 0.2 veröffentlichen und das Update über die Weboberfläche prüfen.
 - [ ] Nach größeren OPNsense-Updates die Abnahmetests wiederholen, da das Plugin interne
       Core-Klassen nutzt.
 

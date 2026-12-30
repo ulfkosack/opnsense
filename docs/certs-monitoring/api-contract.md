@@ -55,6 +55,10 @@ trailing slash or a parameter (`?x=1`) results in `403`.
 | `in_use` | Boolean | in use according to OPNsense; for `ca` derived from the reference counter `refcount` |
 | `status` | String | `readable`, `csr` or `invalid` |
 
+**Do not filter by `in_use`:** Certificates that only belong to a user, such as VPN client
+certificates, are marked with a person symbol in the web interface and have
+`in_use` = `false` here.
+
 ## Status values
 
 | `status` | Meaning | Recommendation for monitoring |

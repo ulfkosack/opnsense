@@ -17,7 +17,7 @@ Last updated: 2026-12-30
 | Edition | Version | Status |
 |---|---|---|
 | Community | 26.7.11 | tested |
-| Business | 26.10.1 (based on Community 26.7.10) | tested on 26.10.1p1, some [acceptance tests](architecture.md#test-status) still open |
+| Business | 26.10.1 (based on Community 26.7.10) | tested on 26.10.1p1, see [test status](architecture.md#test-status) |
 
 - The firewall can reach `github.com` and `*.githubusercontent.com` via HTTPS (TCP 443).
 - The firewall itself is up to date. OPNsense only installs plugins if no update of the

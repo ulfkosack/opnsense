@@ -75,7 +75,7 @@ repositories (Forgejo registry, GitHub release) were simulated locally.
 | [Acceptance tests](acceptance-tests.md) with a restricted user | passed |
 | Broken certificate (`invalid`) | only tested locally with the core source code, passed |
 
-Tested on 2026-12-30 with the real release `certs-monitoring-0.1` from GitHub:
+Tested on 2026-12-30 with the real releases from GitHub (0.1 unless stated otherwise):
 
 | Test | Result |
 |---|---|
@@ -85,7 +85,10 @@ Tested on 2026-12-30 with the real release `certs-monitoring-0.1` from GitHub:
 | Trust endpoints blocked (`403`), no key fields in the output | passed |
 | Access from an address outside the source networks (`403`) | passed |
 | Expired CA is returned (`valid_to` in the past, `status` `ok`, from 0.2 on `readable`) | passed |
-| Comparison with the web interface, `config.xml` unchanged | open |
+| Update from 0.1 to 0.2 via the web interface, strict TLS mode | passed |
+| Response of 0.2: `api_version` 2, `status` `readable` | passed |
+| Number of entries, expiry dates and `in_use` match the web interface | passed |
+| `config.xml` unchanged after the requests | passed |
 | Pending CSR | not tested, none present on the firewall |
 
 ## Open items
@@ -94,9 +97,8 @@ Tested on 2026-12-30 with the real release `certs-monitoring-0.1` from GitHub:
       [Packaging](packaging.md#one-time-setup).
 - [x] Run the workflow on the Forgejo runner and publish the first release.
 - [x] Installation on Business Edition 26.10.1.
-- [ ] Remaining acceptance tests on Business Edition 26.10.1: compare the number of entries
-      and the expiry dates with the web interface, check `config.xml` for changes.
-- [ ] Publish version 0.2 and test the update via the web interface.
+- [x] Acceptance tests on Business Edition 26.10.1 (except for a pending CSR).
+- [x] Publish version 0.2 and test the update via the web interface.
 - [ ] Repeat the acceptance tests after major OPNsense updates, because the plugin uses
       internal core classes.
 

@@ -19,7 +19,7 @@ Eigenentwicklungen für OPNsense-Firewalls.
 
 | Plugin | Zweck | Stand |
 |---|---|---|
-| [`os-certs-monitoring`](sysutils/certs-monitoring/) | Nur lesende API mit den Ablaufdaten aller Zertifikate und CAs, für beliebige Monitoring-Systeme | 0.2 (0.1 getestet mit Community 26.7.11 und Business 26.10.1) |
+| [`os-certs-monitoring`](sysutils/certs-monitoring/) | Nur lesende API mit den Ablaufdaten aller Zertifikate und CAs, für beliebige Monitoring-Systeme | 0.2, getestet mit Business 26.10.1 (Community 26.7.11: mit 0.1 getestet) |
 
 ### os-certs-monitoring
 

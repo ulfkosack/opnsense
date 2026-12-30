@@ -55,6 +55,10 @@ Anfrage-URL. Ein angehängter Schrägstrich oder Parameter (`?x=1`) führt zu `4
 | `in_use` | Boolean | wird laut OPNsense verwendet; bei `ca` aus dem Referenzzähler `refcount` |
 | `status` | String | `readable`, `csr` oder `invalid` |
 
+**Nicht nach `in_use` filtern:** Zertifikate, die nur einem Benutzer gehören, z. B. für
+VPN-Clients, zeigt die Weboberfläche mit einem Personensymbol an. Hier haben sie
+`in_use` = `false`.
+
 ## Statuswerte
 
 | `status` | Bedeutung | Empfehlung für das Monitoring |
